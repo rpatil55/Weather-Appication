@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast | Premium Weather Forecast</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body th:class="${weather.weather[0].main.toLowerCase()}">
+    <div class="background-overlay"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-cloud-sun-rain"></i>
+                <span>SkyCast</span>
+            </div>
+            <form action="/" method="get" class="search-bar">
+                <input type="text" name="city" placeholder="Search city..." th:value="${city}">
+                <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+        </header>
+
+        <main>
+            <section class="current-weather glass">
+                <div class="weather-info">
+                    <h1 class="city-name" th:text="${weather.name}">London</h1>
+                    <p class="date" id="current-date"></p>
+                    <div class="temp-container">
+                        <span class="temp" th:text="${#numbers.formatDecimal(weather.main.temp, 1, 0)}">22</span>
+                        <span class="unit">°C</span>
+                    </div>
+                    <p class="description" th:text="${weather.weather[0].description}">Partly Cloudy</p>
+                </div>
+                <div class="weather-visual">
+                    <img th:src="${'https://openweathermap.org/img/wn/' + weather.weather[0].icon + '@4x.png'}" alt="Weather Icon">
+                </div>
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <i class="fa-solid fa-droplet"></i>
+                        <span>Humidity</span>
+                        <strong th:text="${weather.main.humidity + '%'}">65%</strong>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fa-solid fa-wind"></i>
+                        <span>Real Feel</span>
+                        <strong th:text="${#numbers.formatDecimal(weather.main.temp + 1, 1, 0) + '°C'}">23°C</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="forecast-section">
+                <h2>5-Day Forecast</h2>
+                <div class="forecast-grid">
+                    <div th:each="item, iterStat : ${forecast.list}" th:if="${iterStat.index % 8 == 0}" class="forecast-card glass">
+                        <p class="day" th:text="${#strings.substring(item.dt_txt, 5, 10)}">04-27</p>
+                        <img th:src="${'https://openweathermap.org/img/wn/' + item.weather[0].icon + '.png'}" alt="Icon">
+                        <p class="forecast-temp" th:text="${#numbers.formatDecimal(item.main.temp, 1, 0) + '°'}">24°</p>
+                        <p class="forecast-desc" th:text="${item.weather[0].description}">Clear</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>

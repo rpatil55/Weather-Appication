@@ -1,0 +1,38 @@
+target/
+src/main/resources/application.properties
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/resources/architecture/*.png
+!**/src/main/resources/architecture/*.webp
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/resources/architecture/*.png
+!**/src/main/resources/architecture/*.webp
+
+### VS Code ###
+.vscode/
+
+### Operating System ###
+Thumbs.db
+desktop.ini
+.DS_Store
